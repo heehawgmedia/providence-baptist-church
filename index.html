@@ -3,1322 +3,441 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Providence Baptist Church — Louisville, KY</title>
-  <meta name="description" content="Providence Baptist Church — A local, independent, Bible-believing Baptist church in Louisville, Kentucky." />
-
-  <!-- Google Fonts -->
+  <title>What We Believe — Providence Baptist Church</title>
+  <meta name="description" content="The doctrinal beliefs of Providence Baptist Church, a local, independent, Bible-believing congregation in Louisville, Kentucky." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
+  <link rel="stylesheet" href="/css/style.css" />
   <style>
-    /* ============================================================
-       EASY UPDATE GUIDE
-       - Service times: search "SERVICE TIMES"
-       - Address / phone / email: search "CONTACT INFO"
-       - Pastor messages / media links: search "MEDIA LINKS"
-       - Beliefs list: search "BELIEFS LIST"
-       - Nav links: search "NAV LINKS"
-       - Colors: change --gold and --navy below
-    ============================================================ */
-
-    :root {
-      --navy:   #1a2a4a;
-      --navy2:  #223260;
-      --gold:   #c8952a;
-      --gold-lt:#e8b84b;
-      --cream:  #f9f6f0;
-      --gray:   #6b7280;
-      --light:  #f3f4f6;
-      --white:  #ffffff;
-      --text:   #1f2937;
-      --radius: 12px;
-      --shadow: 0 4px 24px rgba(0,0,0,.08);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: var(--text);
-      background: var(--white);
-      line-height: 1.7;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Playfair Display', serif;
-      line-height: 1.25;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ── SECTION WRAPPERS ── */
-    .section { padding: 80px 0; }
-    .section--cream { background: var(--cream); }
-    .section--navy  { background: var(--navy); color: var(--white); }
-    .section--light { background: var(--light); }
-
-    .section-label {
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
-      margin-bottom: 16px;
-    }
-
-    .section-sub {
-      font-size: 1.05rem;
-      color: var(--gray);
-      max-width: 580px;
-    }
-
-    .section--navy .section-sub { color: rgba(255,255,255,.65); }
-
-    .divider {
-      width: 56px;
-      height: 3px;
-      background: var(--gold);
-      border-radius: 2px;
-      margin: 18px 0 32px;
-    }
-
-    /* ── NAVBAR ── */
-    .navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      background: rgba(26, 42, 74, .96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255,255,255,.07);
-      transition: box-shadow .3s;
-    }
-
-    .navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.3); }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .nav-logo-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--gold);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .nav-logo-icon svg { width: 22px; height: 22px; fill: var(--white); }
-
-    .nav-logo-text {
-      color: var(--white);
-    }
-
-    .nav-logo-text strong {
-      display: block;
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      line-height: 1.2;
-    }
-
-    .nav-logo-text span {
-      font-size: .7rem;
-      color: rgba(255,255,255,.5);
-      letter-spacing: .06em;
-    }
-
-    /* NAV LINKS */
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: rgba(255,255,255,.8);
-      font-size: .85rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: background .2s, color .2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      background: rgba(255,255,255,.1);
-      color: var(--white);
-    }
-
-    /* Dropdown */
-    .nav-dropdown { position: relative; }
-
-    .nav-dropdown > a::after {
-      content: ' ▾';
-      font-size: .65rem;
-      opacity: .6;
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      background: var(--navy);
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: var(--radius);
-      min-width: 220px;
-      padding: 8px 0;
-      box-shadow: 0 8px 32px rgba(0,0,0,.4);
-    }
-
-    .nav-dropdown:hover .dropdown-menu,
-    .nav-dropdown:focus-within .dropdown-menu { display: block; }
-
-    .dropdown-menu a {
-      display: block;
-      padding: 9px 18px;
-      font-size: .84rem;
-      color: rgba(255,255,255,.75);
-      border-radius: 0;
-    }
-
-    .dropdown-menu a:hover { background: rgba(255,255,255,.08); color: var(--white); }
-
-    .nav-cta {
-      background: var(--gold) !important;
-      color: var(--white) !important;
-      padding: 8px 18px !important;
-      border-radius: 8px !important;
-    }
-
-    .nav-cta:hover { background: var(--gold-lt) !important; }
-
-    /* Hamburger */
-    .nav-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 8px;
-      background: none;
-      border: none;
-    }
-
-    .nav-hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--white);
-      border-radius: 2px;
-      transition: transform .3s, opacity .3s;
-    }
-
-    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Mobile nav */
-    .nav-mobile {
-      display: none;
-      flex-direction: column;
-      background: var(--navy);
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding: 12px 0 20px;
-    }
-
-    .nav-mobile.open { display: flex; }
-
-    .nav-mobile a {
-      color: rgba(255,255,255,.8);
-      font-size: .95rem;
-      font-weight: 500;
-      padding: 10px 24px;
-      border-bottom: 1px solid rgba(255,255,255,.04);
-    }
-
-    .nav-mobile a:hover { background: rgba(255,255,255,.06); color: var(--white); }
-
-    .nav-mobile-section {
-      color: var(--gold);
-      font-size: .7rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      padding: 14px 24px 4px;
-    }
-
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      background: linear-gradient(155deg, var(--navy) 0%, var(--navy2) 60%, #0d1b35 100%);
-      display: flex;
-      align-items: center;
-      padding-top: 68px;
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(155deg, var(--navy) 0%, var(--navy2) 55%, var(--navy3) 100%);
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 68px; position: relative; overflow: hidden;
     }
-
-    /* Decorative cross watermark */
     .hero::before {
       content: '';
-      position: absolute;
-      right: -80px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 480px;
-      height: 480px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='44' y='10' width='12' height='80' rx='4' fill='rgba(200,149,42,.08)'/%3E%3Crect x='20' y='30' width='60' height='12' rx='4' fill='rgba(200,149,42,.08)'/%3E%3C/svg%3E") center/contain no-repeat;
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 520px; height: 520px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='44' y='10' width='12' height='80' rx='4' fill='rgba(200,149,42,.07)'/%3E%3Crect x='20' y='30' width='60' height='12' rx='4' fill='rgba(200,149,42,.07)'/%3E%3C/svg%3E") center/contain no-repeat;
       pointer-events: none;
     }
-
-    .hero-content {
-      position: relative;
-      max-width: 680px;
-    }
-
+    .hero-inner { position: relative; padding: 80px 0 60px; }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(200,149,42,.18);
-      border: 1px solid rgba(200,149,42,.35);
-      color: var(--gold-lt);
-      font-size: .78rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 100px;
-      margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,149,42,.15); border: 1px solid rgba(200,149,42,.3);
+      color: var(--gold-lt); font-size: .78rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 24px;
     }
+    .hero h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); color: var(--white); margin-bottom: 20px; }
+    .hero h1 em { font-style: normal; color: var(--gold-lt); }
+    .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,.65); max-width: 520px; margin-bottom: 44px; line-height: 1.75; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 60px; }
 
-    .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      color: var(--white);
-      margin-bottom: 20px;
+    /* verse strip */
+    .verse-strip {
+      background: rgba(255,255,255,.05);
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 36px 0;
     }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--gold-lt);
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: rgba(255,255,255,.7);
-      max-width: 500px;
-      margin-bottom: 40px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: .9rem;
-      font-weight: 600;
-      padding: 13px 26px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: transform .15s, box-shadow .2s, background .2s;
-      border: none;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: var(--gold);
-      color: var(--white);
-      box-shadow: 0 4px 20px rgba(200,149,42,.4);
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-lt);
-      box-shadow: 0 6px 28px rgba(200,149,42,.55);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 2px solid rgba(255,255,255,.3);
-      color: var(--white);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255,255,255,.1);
-      border-color: rgba(255,255,255,.6);
-    }
-
-    /* Hero service strip */
-    .hero-strip {
-      background: rgba(255,255,255,.06);
-      border-top: 1px solid rgba(255,255,255,.08);
-      padding: 28px 0;
-    }
-
-    .strip-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 24px;
+    .verse-strip blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      color: rgba(255,255,255,.75);
       text-align: center;
-    }
-
-    .strip-item { color: var(--white); }
-    .strip-item .time {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: var(--gold-lt);
-    }
-    .strip-item .label {
-      font-size: .78rem;
-      color: rgba(255,255,255,.55);
-      font-weight: 500;
-      letter-spacing: .05em;
-      margin-top: 2px;
-    }
-
-    /* ── SERVICE TIMES CARD ── */
-    .times-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .time-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      box-shadow: var(--shadow);
-      border-left: 4px solid var(--gold);
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .time-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
-
-    .time-card h4 {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: .8rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .time-card .time-main {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.9rem;
-      color: var(--navy);
-    }
-
-    .time-card .time-service {
-      font-size: .9rem;
-      color: var(--gray);
-      margin-top: 4px;
-    }
-
-    /* ── BELIEFS ── */
-    .beliefs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .belief-card {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      padding: 20px;
-      background: rgba(255,255,255,.07);
-      border-radius: var(--radius);
-      border: 1px solid rgba(255,255,255,.09);
-      transition: background .2s;
-    }
-
-    .belief-card:hover { background: rgba(255,255,255,.12); }
-
-    .belief-num {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      background: var(--gold);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: .75rem;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .belief-card p {
-      font-size: .92rem;
-      color: rgba(255,255,255,.8);
+      max-width: 700px;
+      margin: 0 auto;
       line-height: 1.6;
     }
-
-    .belief-card .ref {
-      font-size: .78rem;
-      color: var(--gold-lt);
-      margin-top: 4px;
-      opacity: .75;
+    .verse-strip cite {
+      display: block; margin-top: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: .8rem; font-style: normal;
+      color: var(--gold-lt); letter-spacing: .08em;
     }
 
-    /* ── SALVATION ── */
-    .salvation-wrap {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .salvation-wrap p {
-      font-size: 1.02rem;
-      margin-bottom: 18px;
-      color: var(--text);
-    }
-
-    .salvation-wrap blockquote {
-      border-left: 4px solid var(--gold);
-      padding: 12px 20px;
-      margin: 20px 0;
-      background: var(--cream);
-      border-radius: 0 8px 8px 0;
-      font-style: italic;
-      color: var(--navy);
-      font-size: 1.05rem;
-    }
-
-    /* ── RESOURCES GRID ── */
-    .resources-grid {
+    /* ── DOCTRINES ── */
+    .doctrine-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
     }
-
-    .resource-card {
+    .doctrine-card {
       background: var(--white);
       border-radius: var(--radius);
-      padding: 26px 22px;
+      padding: 32px 28px;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-top: 4px solid var(--gold);
       transition: transform .2s, box-shadow .2s;
-      border-top: 3px solid transparent;
+    }
+    .doctrine-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+    .doctrine-icon {
+      width: 48px; height: 48px; background: var(--cream);
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; margin-bottom: 18px;
+    }
+    .doctrine-icon svg { width: 24px; height: 24px; }
+    .doctrine-card h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 10px; }
+    .doctrine-card p { font-size: .93rem; color: var(--gray); line-height: 1.7; }
+    /* placeholder style for when user adds content */
+    .doctrine-card .placeholder {
+      font-size: .85rem; color: #ccc; font-style: italic;
+      border: 2px dashed #e5e7eb; border-radius: 8px;
+      padding: 14px; margin-top: 10px; text-align: center;
     }
 
-    .resource-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 36px rgba(0,0,0,.13);
-      border-top-color: var(--gold);
-    }
-
-    .resource-icon {
-      width: 44px;
-      height: 44px;
-      background: var(--cream);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 4px;
-    }
-
-    .resource-icon svg { width: 22px; height: 22px; }
-
-    .resource-card h3 {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--navy);
-    }
-
-    .resource-card p {
-      font-size: .88rem;
-      color: var(--gray);
-      line-height: 1.55;
-      flex-grow: 1;
-    }
-
-    .resource-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: .83rem;
-      font-weight: 600;
-      color: var(--gold);
-      margin-top: 6px;
-    }
-
-    .resource-link:hover { color: var(--navy); }
-
-    /* ── CONTACT ── */
-    .contact-grid {
+    /* ── CHURCH DNA ── */
+    .dna-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: start;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .dna-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 22px; background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--radius); transition: background .2s;
+    }
+    .dna-item:hover { background: rgba(255,255,255,.11); }
+    .dna-num {
+      flex-shrink: 0; width: 32px; height: 32px;
+      background: var(--gold); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; font-weight: 700; color: var(--white);
+    }
+    .dna-item p { font-size: .92rem; color: rgba(255,255,255,.82); line-height: 1.6; }
+    .dna-item .ref { font-size: .76rem; color: var(--gold-lt); margin-top: 4px; opacity: .8; }
+
+    /* ── SALVATION ── */
+    .salvation-wrap { max-width: 780px; margin: 0 auto; }
+    .salvation-wrap p { font-size: 1.02rem; margin-bottom: 18px; color: var(--text); }
+    .salvation-wrap blockquote {
+      border-left: 4px solid var(--gold); padding: 14px 22px;
+      margin: 24px 0; background: var(--cream);
+      border-radius: 0 8px 8px 0; font-style: italic;
+      color: var(--navy); font-size: 1.06rem; font-family: 'Playfair Display', serif;
+    }
+    .salvation-wrap blockquote cite {
+      display: block; margin-top: 6px;
+      font-style: normal; font-family: 'Inter', sans-serif;
+      font-size: .8rem; color: var(--gold); font-weight: 600;
     }
 
-    .contact-info h2 { color: var(--navy); margin-bottom: 8px; }
-
-    .contact-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--light);
+    /* ── VISIT CTA ── */
+    .cta-band {
+      background: linear-gradient(135deg, var(--gold) 0%, #a0701a 100%);
+      padding: 72px 0; text-align: center; color: var(--white);
     }
-
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      background: var(--cream);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .cta-band h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 14px; }
+    .cta-band p { font-size: 1.05rem; opacity: .85; max-width: 500px; margin: 0 auto 36px; }
+    .cta-band .btn-white {
+      background: var(--white); color: var(--gold);
+      font-weight: 700; padding: 14px 32px; border-radius: 10px;
+      font-size: .95rem; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .15s, box-shadow .2s;
     }
-
-    .contact-icon svg { width: 18px; height: 18px; fill: var(--gold); }
-
-    .contact-item strong { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--gold); margin-bottom: 2px; }
-    .contact-item span  { font-size: .95rem; color: var(--text); }
-
-    .map-placeholder {
-      width: 100%;
-      aspect-ratio: 4/3;
-      background: var(--light);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid #e5e7eb;
-    }
-
-    .map-placeholder iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* ── FOOTER ── */
-    .footer {
-      background: #0f1a30;
-      color: rgba(255,255,255,.6);
-      padding: 60px 0 0;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 48px;
-      padding-bottom: 48px;
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .footer-brand p {
-      font-size: .9rem;
-      margin-top: 14px;
-      max-width: 280px;
-      line-height: 1.65;
-    }
-
-    .footer-social {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .social-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      background: rgba(255,255,255,.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background .2s;
-    }
-
-    .social-btn:hover { background: var(--gold); }
-    .social-btn svg { width: 18px; height: 18px; fill: var(--white); }
-
-    .footer-col h4 {
-      font-family: 'Inter', sans-serif;
-      font-size: .75rem;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--white);
-      margin-bottom: 16px;
-    }
-
-    .footer-col a {
-      display: block;
-      font-size: .87rem;
-      color: rgba(255,255,255,.55);
-      padding: 4px 0;
-      transition: color .2s;
-    }
-
-    .footer-col a:hover { color: var(--gold-lt); }
-
-    .footer-bottom {
-      padding: 20px 0;
-      text-align: center;
-      font-size: .8rem;
-      color: rgba(255,255,255,.3);
-    }
-
-    /* ── SCROLL TO TOP ── */
-    .scroll-top {
-      position: fixed;
-      bottom: 28px;
-      right: 28px;
-      width: 44px;
-      height: 44px;
-      background: var(--gold);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .3s, transform .2s;
-      z-index: 900;
-      border: none;
-      box-shadow: 0 4px 16px rgba(200,149,42,.4);
-    }
-
-    .scroll-top.visible { opacity: 1; pointer-events: all; }
-    .scroll-top:hover { transform: translateY(-3px); }
-    .scroll-top svg { width: 18px; height: 18px; fill: var(--white); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      .nav-links { display: none; }
-      .nav-hamburger { display: flex; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-    }
+    .cta-band .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 
     @media (max-width: 640px) {
-      .section { padding: 56px 0; }
-      .footer-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.2rem; }
       .hero-actions { flex-direction: column; }
-      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-actions .btn { justify-content: center; }
     }
   </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════
-     NAVBAR
-══════════════════════════════════════ -->
-<header class="navbar" id="navbar">
-  <div class="container">
-    <nav class="nav-inner">
+<!-- nav injected by components.js -->
 
-      <!-- Logo -->
-      <a href="#home" class="nav-logo">
-        <div class="nav-logo-icon">
-          <!-- Cross icon -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10.5" y="2" width="3" height="20" rx="1.5"/>
-            <rect x="4" y="7" width="16" height="3" rx="1.5"/>
-          </svg>
-        </div>
-        <div class="nav-logo-text">
-          <strong>Providence Baptist</strong>
-          <span>Louisville, Kentucky</span>
-        </div>
-      </a>
-
-      <!-- Desktop nav links — NAV LINKS -->
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#beliefs">Beliefs</a></li>
-        <li><a href="#salvation">Salvation</a></li>
-        <li class="nav-dropdown">
-          <a href="#resources">Resources</a>
-          <div class="dropdown-menu">
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Messages%20from%20our%20Pastor.shtml" target="_blank">Messages from Our Pastor</a>
-            <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank">YouTube Archive</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Baptist%20Sermon%20Archive.shtml" target="_blank">Baptist Sermon Archive</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Bible-Conference-Archives.shtml" target="_blank">Bible Conference Archives</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Cuban%20Baptist_Spanish%20Material.shtml" target="_blank">Cuba Baptist / Spanish</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/European%20Baptist%20.shtml" target="_blank">European Baptist</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Christ-centered-Readings.shtml" target="_blank">Christ-Centered Literature</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Little-Soldiers-For-Christ.shtml" target="_blank">Little Soldiers for Christ</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Churches-of-Like-Faith.shtml" target="_blank">Churches of Like-Faith</a>
-            <a href="https://www.providencebaptistchurchky.org/?subpages/Marriage-Resources.shtml" target="_blank">Marriage Resources</a>
-          </div>
-        </li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank" class="nav-cta">Watch Online</a></li>
-      </ul>
-
-      <!-- Hamburger -->
-      <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
-
-    <!-- Mobile Nav -->
-    <nav class="nav-mobile" id="mobileNav">
-      <a href="#home">Home</a>
-      <a href="#services">Service Times</a>
-      <a href="#beliefs">What We Believe</a>
-      <a href="#salvation">The Way of Salvation</a>
-      <a href="#contact">Contact & Location</a>
-      <span class="nav-mobile-section">Resources</span>
-      <a href="https://www.providencebaptistchurchky.org/?subpages/Messages%20from%20our%20Pastor.shtml" target="_blank">Messages from Our Pastor</a>
-      <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank">YouTube Archive</a>
-      <a href="https://www.providencebaptistchurchky.org/?subpages/Baptist%20Sermon%20Archive.shtml" target="_blank">Baptist Sermon Archive</a>
-      <a href="https://www.providencebaptistchurchky.org/?subpages/Christ-centered-Readings.shtml" target="_blank">Christ-Centered Literature</a>
-      <a href="https://www.providencebaptistchurchky.org/?subpages/Churches-of-Like-Faith.shtml" target="_blank">Churches of Like-Faith</a>
-      <a href="https://www.providencebaptistchurchky.org/?subpages/Marriage-Resources.shtml" target="_blank">Marriage Resources</a>
-    </nav>
-  </div>
-</header>
-
-<!-- ══════════════════════════════════════
-     HERO
-══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════ HERO -->
 <section class="hero" id="home">
   <div class="container">
-    <div class="hero-content">
+    <div class="hero-inner">
       <div class="hero-badge">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="10.5" y="2" width="3" height="20" rx="1.5"/><rect x="4" y="7" width="16" height="3" rx="1.5"/></svg>
         Louisville, Kentucky
       </div>
-
-      <h1>
-        Built by <em>Jesus Christ</em>,<br/>Rooted in His Word
-      </h1>
-
-      <p>
-        Providence Baptist Church is a local, independent, Bible-believing congregation
-        committed to making disciples, proclaiming the Gospel, and glorifying God in all things.
+      <h1>What We <em>Believe</em></h1>
+      <p class="hero-sub">
+        Providence Baptist Church holds to the historic New Testament Baptist faith —
+        a church built by Jesus Christ, governed by His Word alone.
       </p>
-
       <div class="hero-actions">
-        <a href="#services" class="btn btn-primary">
-          <!-- Calendar icon -->
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          View Service Times
+        <a href="#doctrines" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          Our Doctrines
         </a>
-        <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank" class="btn btn-outline">
-          <!-- Play icon -->
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          Watch a Sermon
+        <a href="/contact.html" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Visit Us
         </a>
       </div>
     </div>
   </div>
 
-  <!-- SERVICE TIMES quick strip -->
-  <div class="hero-strip" style="position:absolute; bottom:0; left:0; right:0;">
+  <div class="verse-strip">
     <div class="container">
-      <div class="strip-grid">
-        <div class="strip-item">
-          <div class="time">10:00 AM</div>
-          <div class="label">Sunday School</div>
-        </div>
-        <div class="strip-item">
-          <div class="time">11:00 AM</div>
-          <div class="label">Sunday Morning Worship</div>
-        </div>
-        <div class="strip-item">
-          <div class="time">1:30 PM</div>
-          <div class="label">Sunday Evening Worship</div>
-        </div>
-        <div class="strip-item">
-          <div class="time">6:00 PM</div>
-          <div class="label">Wednesday Night Prayer</div>
-        </div>
-      </div>
+      <blockquote>
+        "And I say also unto thee, That thou art Peter, and upon this rock I will build my church;
+        and the gates of hell shall not prevail against it."
+        <cite>Matthew 16:18</cite>
+      </blockquote>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     SERVICE TIMES  (SERVICE TIMES)
-══════════════════════════════════════ -->
-<section class="section" id="services">
+<!-- ══════════════════════════════════════ DOCTRINES
+     ADD YOUR CONTENT HERE — replace placeholder text with your beliefs
+     Each doctrine-card = one major doctrine
+-->
+<section class="section" id="doctrines">
   <div class="container">
-    <p class="section-label">Join Us</p>
-    <h2 class="section-title">Service Times</h2>
+    <p class="section-label">Our Faith</p>
+    <h2 class="section-title">Core Doctrines</h2>
+    <div class="divider"></div>
+    <p class="section-sub" style="margin-bottom:48px;">
+      We believe the Bible is the inspired, infallible Word of God and the only rule
+      of faith and practice. The following summarizes what we hold to be true.
+    </p>
+
+    <div class="doctrine-grid">
+
+      <!-- DOCTRINE CARD — duplicate this block to add more -->
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <h3>The Holy Scriptures</h3>
+        <p>
+          We believe the Bible — both Old and New Testaments — is the verbally inspired,
+          inerrant Word of God, and the sole authority for faith and practice.
+        </p>
+        <!-- Add your content above. Remove this placeholder when ready: -->
+        <!-- <div class="placeholder">Pastor — add your statement on Scripture here</div> -->
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>The Triune God</h3>
+        <div class="placeholder">Pastor — add your statement on the Trinity here</div>
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3>The Lord Jesus Christ</h3>
+        <div class="placeholder">Pastor — add your statement on Christ here</div>
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>The Holy Spirit</h3>
+        <div class="placeholder">Pastor — add your statement on the Holy Spirit here</div>
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Sin &amp; the Fall of Man</h3>
+        <div class="placeholder">Pastor — add your statement on sin here</div>
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Salvation by Grace</h3>
+        <div class="placeholder">Pastor — add your statement on salvation here</div>
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        </div>
+        <h3>The Local Church</h3>
+        <p>
+          We believe in the autonomy of the local church — a congregation of baptized believers,
+          independent and self-governing under the Headship of Jesus Christ.
+        </p>
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>The Ordinances</h3>
+        <p>
+          We observe two church ordinances: Believer's Baptism by immersion, and the Lord's Supper —
+          both practiced as Christ and the apostles ordained.
+        </p>
+      </div>
+
+      <div class="doctrine-card">
+        <div class="doctrine-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3>Last Things</h3>
+        <div class="placeholder">Pastor — add your statement on eschatology here</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ CHURCH DNA -->
+<section class="section section--navy" id="church">
+  <div class="container">
+    <p class="section-label">The Church That Jesus Christ Built</p>
+    <h2 class="section-title" style="color:var(--white);">Our Church DNA</h2>
     <div class="divider"></div>
     <p class="section-sub" style="margin-bottom:40px;">
-      We welcome you to worship with us. All services are held at
-      12800 Castle Road, Louisville, KY 40272.
+      These marks distinguish a New Testament Baptist church from all other assemblies.
     </p>
-
-    <!-- SERVICE TIMES — update times and labels here -->
-    <div class="times-grid">
-      <div class="time-card">
-        <h4>Sunday</h4>
-        <div class="time-main">10:00 AM</div>
-        <div class="time-service">Sunday School</div>
-      </div>
-      <div class="time-card">
-        <h4>Sunday</h4>
-        <div class="time-main">11:00 AM</div>
-        <div class="time-service">Morning Worship Service</div>
-      </div>
-      <div class="time-card">
-        <h4>Sunday</h4>
-        <div class="time-main">1:30 PM</div>
-        <div class="time-service">Evening Worship Service</div>
-      </div>
-      <div class="time-card">
-        <h4>Wednesday</h4>
-        <div class="time-main">6:00 PM</div>
-        <div class="time-service">Prayer Service</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════
-     BELIEFS  (BELIEFS LIST)
-══════════════════════════════════════ -->
-<section class="section section--navy" id="beliefs">
-  <div class="container">
-    <p class="section-label">What We Believe</p>
-    <h2 class="section-title" style="color:var(--white);">The Church That Jesus Christ Built</h2>
-    <div class="divider"></div>
-    <p class="section-sub" style="margin-bottom: 40px;">
-      We hold to the historic New Testament Baptist faith as revealed in the Scriptures.
-    </p>
-
-    <!-- BELIEFS LIST — add or edit items here -->
-    <div class="beliefs-grid">
-      <div class="belief-card">
-        <div class="belief-num">1</div>
+    <div class="dna-grid">
+      <div class="dna-item">
+        <div class="dna-num">1</div>
         <div>
-          <p>A local, independent, and self-governing congregation with all members being equal.</p>
+          <p>A local, independent, self-governing congregation with all members being equal.</p>
           <div class="ref">Acts 6:3–5; 15:22</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">2</div>
+      <div class="dna-item">
+        <div class="dna-num">2</div>
         <div>
           <p>Its Head and Founder is Jesus Christ.</p>
           <div class="ref">Matthew 16:18; Ephesians 1:22–23; 5:23</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">3</div>
+      <div class="dna-item">
+        <div class="dna-num">3</div>
         <div>
           <p>Its only rule of faith and practice is the Bible.</p>
-          <div class="ref">II Timothy 3:16–17; Colossians 2:5–8; Matthew 28:20</div>
+          <div class="ref">II Timothy 3:16–17; Matthew 28:20</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">4</div>
+      <div class="dna-item">
+        <div class="dna-num">4</div>
         <div>
           <p>Its members are only baptized believers who walk in the commandments of the Lord.</p>
           <div class="ref">Acts 2:41, 47</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">5</div>
+      <div class="dna-item">
+        <div class="dna-num">5</div>
         <div>
           <p>Its officers are pastors and deacons.</p>
           <div class="ref">1 Timothy 3:1–13; Titus 1:5–9</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">6</div>
+      <div class="dna-item">
+        <div class="dna-num">6</div>
         <div>
           <p>Its ordinances are Believer's Baptism followed by the Lord's Supper.</p>
-          <div class="ref">Mark 16:16; Luke 22:17–20; 1 Corinthians 11:1–2, 23–26</div>
+          <div class="ref">Mark 16:16; 1 Corinthians 11:23–26</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">7</div>
+      <div class="dna-item">
+        <div class="dna-num">7</div>
         <div>
           <p>Its work is to make disciples, baptize them, and teach them to the glory of God.</p>
           <div class="ref">Matthew 28:18–20; Ephesians 3:21</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">8</div>
+      <div class="dna-item">
+        <div class="dna-num">8</div>
         <div>
-          <p>Its support is of tithes and offerings.</p>
-          <div class="ref">1 Corinthians 16:1–2; Malachi 3:10</div>
+          <p>It is independent and separate from the state and all religious societies.</p>
+          <div class="ref">Matthew 22:21; II Thessalonians 3:6</div>
         </div>
       </div>
-      <div class="belief-card">
-        <div class="belief-num">9</div>
-        <div>
-          <p>It is independent and separate from the state, any religious society, and the world.</p>
-          <div class="ref">Matthew 22:21; II Thessalonians 3:6; 1 Corinthians 5:9–13</div>
-        </div>
-      </div>
-      <div class="belief-card">
-        <div class="belief-num">10</div>
+      <div class="dna-item">
+        <div class="dna-num">9</div>
         <div>
           <p>Its weapons of warfare are spiritual, not carnal.</p>
           <div class="ref">II Corinthians 10:4; Ephesians 6:10–18</div>
         </div>
       </div>
+      <div class="dna-item">
+        <div class="dna-num">10</div>
+        <div>
+          <p>Its support is of tithes and offerings from its members.</p>
+          <div class="ref">1 Corinthians 16:1–2; Malachi 3:10</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     THE WAY OF SALVATION
-══════════════════════════════════════ -->
+<!-- ══════════════════════════════════════ SALVATION -->
 <section class="section section--cream" id="salvation">
   <div class="container">
     <p class="section-label">The Gospel</p>
     <h2 class="section-title">The Way of Salvation</h2>
     <div class="divider"></div>
-
     <div class="salvation-wrap">
       <p>
-        What must I do to be saved? Saved from what? The issue between God and man is <strong>SIN</strong> —
-        rebellion against God, self-pleasing, the utter ignoring of God's claims and complete
+        What must I do to be saved? The issue between God and man is <strong>SIN</strong> —
+        rebellion against God, self-pleasing, the utter ignoring of His claims and complete
         indifference to whether our conduct pleases or displeases Him.
       </p>
       <p>
-        Before God saves a man He convicts him of his sinnership. Not merely the head-knowledge
-        that "we all are sinners," but a heart-felt sense wrought by the Holy Spirit — that I have been
-        a lifelong rebel against God, and that my sins are so many, so great, so black, that I fear I
-        have transgressed beyond the reach of Divine mercy.
+        Before God saves a man He convicts him of his sinnership — not merely the head-knowledge
+        that "we all are sinners," but a heart-felt reality wrought by the Holy Spirit: that I have been
+        a lifelong rebel against God, and that my sins are so many and so black that I fear I have
+        transgressed beyond the reach of Divine mercy.
       </p>
       <p>
-        Have you seen yourself to be totally unfit for heaven and the presence of a Holy God? Has the
-        realization of this broken your heart before God?
+        Have you seen yourself to be totally unfit for heaven and the presence of a Holy God?
+        Has the realization of this broken your heart before God?
       </p>
       <blockquote>
-        "Except ye repent, ye shall all likewise perish." — Luke 13:3
+        "Except ye repent, ye shall all likewise perish."
+        <cite>Luke 13:3</cite>
       </blockquote>
       <p>
         But if you have been brought to the place where sin is your greatest plague, where offending
         God is your greatest grief, and where your deepest desire is to please and honor Him — then
-        there is hope.
+        there is hope for you.
       </p>
       <blockquote>
-        "The Son of man came to seek and to save that which was lost." — Luke 19:10
+        "The Son of man came to seek and to save that which was lost."
+        <cite>Luke 19:10</cite>
       </blockquote>
       <p>
-        His blood can wash the foulest clean. His grace can uphold the weakest. His power can deliver
-        the tried and tempted. Yield yourself to Christ's claims. Give Him the throne of your heart.
-        Trust in His atoning death. Love Him with all your soul and obey Him with all your might —
-        and He will conduct you to heaven.
+        His blood can wash the foulest clean. His grace can uphold the weakest. His power can
+        deliver the tried and tempted. Yield yourself to Christ's claims. Give Him the throne of
+        your heart. Trust in His atoning death. Love Him with all your soul and obey Him with all
+        your might — and He will conduct you to heaven.
       </p>
       <blockquote>
-        "Believe on the Lord Jesus Christ and thou shalt be saved." — Acts 16:31
+        "Believe on the Lord Jesus Christ and thou shalt be saved."
+        <cite>Acts 16:31</cite>
       </blockquote>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     RESOURCES  (MEDIA LINKS)
-══════════════════════════════════════ -->
-<section class="section section--light" id="resources">
+<!-- ══════════════════════════════════════ CTA -->
+<div class="cta-band">
   <div class="container">
-    <p class="section-label">Study &amp; Media</p>
-    <h2 class="section-title">Resources</h2>
-    <div class="divider"></div>
-    <p class="section-sub" style="margin-bottom:40px;">
-      Sermons, archives, and literature to strengthen your walk with Christ.
-    </p>
-
-    <div class="resources-grid">
-
-      <!-- MEDIA LINKS — update href values to point to new pages -->
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <h3>Messages from Our Pastor</h3>
-        <p>Recent messages and teachings delivered by our pastor.</p>
-        <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Messages%20from%20our%20Pastor.shtml" target="_blank">View Messages →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-        </div>
-        <h3>YouTube Channel Archive</h3>
-        <p>Full video library of sermons and services on YouTube.</p>
-        <a class="resource-link" href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank">Watch on YouTube →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>
-        </div>
-        <h3>Sermon Podcasts</h3>
-        <p>Listen to audio sermons — anytime, anywhere.</p>
-        <a class="resource-link" href="http://providencebaptistchurchky.org/?subpages/Audio-Sermons.shtml" target="_blank">Listen Now →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-        </div>
-        <h3>Baptist Sermon Archive</h3>
-        <p>A deep archive of historic and contemporary Baptist preaching.</p>
-        <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Baptist%20Sermon%20Archive.shtml" target="_blank">Browse Archive →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-        </div>
-        <h3>Cuba Baptist / Spanish</h3>
-        <p>Resources for our Spanish-speaking brethren and Cuban Baptist ministry.</p>
-        <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Cuban%20Baptist_Spanish%20Material.shtml" target="_blank">View Resources →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <h3>Churches of Like-Faith</h3>
-        <p>A directory of sister congregations holding the same Biblical faith.</p>
-        <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Churches-of-Like-Faith.shtml" target="_blank">Find a Church →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-        </div>
-        <h3>Marriage Resources</h3>
-        <p>Biblical guidance and literature for couples and families.</p>
-        <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Marriage-Resources.shtml" target="_blank">View Resources →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3>Little Soldiers for Christ</h3>
-        <p>Resources for children to grow in faith and knowledge of God's Word.</p>
-        <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Little-Soldiers-For-Christ.shtml" target="_blank">View Resources →</a>
-      </div>
-
-      <div class="resource-card">
-        <div class="resource-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-        </div>
-        <h3>Christ-Centered Literature</h3>
-        <p>Recommended reading for spiritual growth and sound doctrine.</p>
-        <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Christ-centered-Readings.shtml" target="_blank">Browse Literature →</a>
-      </div>
-
-    </div>
+    <h2>Come Worship With Us</h2>
+    <p>We meet every Sunday and Wednesday. You are welcome just as you are.</p>
+    <a href="/contact.html" class="btn-white">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Get Directions &amp; Service Times
+    </a>
   </div>
-</section>
+</div>
 
-<!-- ══════════════════════════════════════
-     CONTACT  (CONTACT INFO)
-══════════════════════════════════════ -->
-<section class="section" id="contact">
-  <div class="container">
-    <div class="contact-grid">
-      <div class="contact-info">
-        <p class="section-label">Find Us</p>
-        <h2 class="section-title">Contact &amp; Location</h2>
-        <div class="divider"></div>
-        <p style="color:var(--gray);margin-bottom:32px;">
-          We'd love to have you visit. Come as you are — you are welcome here.
-        </p>
-
-        <!-- CONTACT INFO — update address, phone, email here -->
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
-          </div>
-          <div>
-            <strong>Address</strong>
-            <span>12800 Castle Road, Louisville, KY 40272</span>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
-          </div>
-          <div>
-            <strong>Phone</strong>
-            <span><a href="tel:8128441442">812-844-1442</a></span>
-          </div>
-        </div>
-
-        <div class="contact-item">
-          <div class="contact-icon">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </div>
-          <div>
-            <strong>Email</strong>
-            <span><a href="mailto:providencebaptistchurchky@gmail.com">providencebaptistchurchky@gmail.com</a></span>
-          </div>
-        </div>
-
-        <div style="margin-top:32px;display:flex;gap:12px;">
-          <a href="https://www.facebook.com/PBCLouisvilleKentucky/" target="_blank" class="btn btn-primary" style="font-size:.85rem;padding:10px 20px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-            Facebook
-          </a>
-          <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank" class="btn btn-outline" style="font-size:.85rem;padding:10px 20px;border-color:#d1d5db;color:var(--text);">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
-            YouTube
-          </a>
-        </div>
-      </div>
-
-      <!-- Google Maps embed — replace src with your own embed URL if desired -->
-      <div class="map-placeholder">
-        <iframe
-          loading="lazy"
-          allowfullscreen
-          src="https://www.google.com/maps?q=12800+Castle+Road,+Louisville,+KY+40272&output=embed"
-          title="Providence Baptist Church map">
-        </iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════
-     FOOTER
-══════════════════════════════════════ -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-
-      <div class="footer-brand">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="nav-logo-icon" style="width:36px;height:36px;">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><rect x="10.5" y="2" width="3" height="20" rx="1.5"/><rect x="4" y="7" width="16" height="3" rx="1.5"/></svg>
-          </div>
-          <span style="color:white;font-family:'Playfair Display',serif;font-size:1.1rem;">Providence Baptist Church</span>
-        </div>
-        <p>A local, independent, Bible-believing Baptist congregation in Louisville, Kentucky, glorifying God and proclaiming the Gospel.</p>
-        <div class="footer-social">
-          <!-- Facebook -->
-          <a href="https://www.facebook.com/PBCLouisvilleKentucky/" target="_blank" class="social-btn" aria-label="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-          </a>
-          <!-- YouTube -->
-          <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank" class="social-btn" aria-label="YouTube">
-            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <h4>Navigate</h4>
-        <a href="#home">Home</a>
-        <a href="#services">Service Times</a>
-        <a href="#beliefs">What We Believe</a>
-        <a href="#salvation">Way of Salvation</a>
-        <a href="#contact">Contact Us</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Sermons</h4>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Messages%20from%20our%20Pastor.shtml" target="_blank">Pastor's Messages</a>
-        <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank">YouTube Archive</a>
-        <a href="http://providencebaptistchurchky.org/?subpages/Audio-Sermons.shtml" target="_blank">Sermon Podcasts</a>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Baptist%20Sermon%20Archive.shtml" target="_blank">Baptist Archive</a>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Bible-Conference-Archives.shtml" target="_blank">Bible Conferences</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Christ-centered-Readings.shtml" target="_blank">Christ-Centered Lit.</a>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Little-Soldiers-For-Christ.shtml" target="_blank">Little Soldiers</a>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Churches-of-Like-Faith.shtml" target="_blank">Like-Faith Churches</a>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Marriage-Resources.shtml" target="_blank">Marriage Resources</a>
-        <a href="https://www.providencebaptistchurchky.org/?subpages/Cuban%20Baptist_Spanish%20Material.shtml" target="_blank">Cuba / Spanish</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      &copy; <span id="year"></span> Providence Baptist Church — Louisville, Kentucky. All Rights Reserved.
-    </div>
-  </div>
-</footer>
-
-<!-- Scroll to top -->
-<button class="scroll-top" id="scrollTop" aria-label="Back to top">
-  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-
-<script>
-  // ── Navbar scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
-  });
-
-  // ── Hamburger menu
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileNav.classList.toggle('open');
-  });
-
-  // Close mobile nav on link click
-  mobileNav.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileNav.classList.remove('open');
-    });
-  });
-
-  // ── Scroll to top
-  document.getElementById('scrollTop').addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  // ── Auto-update copyright year
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<!-- footer injected by components.js -->
+<script src="/js/components.js"></script>
 </body>
 </html>

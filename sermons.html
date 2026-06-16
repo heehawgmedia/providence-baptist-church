@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sermons — Providence Baptist Church</title>
+  <meta name="description" content="Listen to sermons and messages from Providence Baptist Church in Louisville, Kentucky." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* ── SERMON LIST ── */
+    .sermon-grid { display: flex; flex-direction: column; gap: 16px; }
+
+    .sermon-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      border-left: 4px solid transparent;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .sermon-card:hover {
+      border-left-color: var(--gold);
+      transform: translateX(4px);
+      box-shadow: 0 8px 32px rgba(0,0,0,.1);
+    }
+    .sermon-meta {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .sermon-date {
+      font-size: .75rem; font-weight: 600; letter-spacing: .07em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .sermon-series {
+      font-size: .75rem; background: var(--light); color: var(--gray);
+      padding: 2px 10px; border-radius: 100px; font-weight: 500;
+    }
+    .sermon-card h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; }
+    .sermon-card p { font-size: .88rem; color: var(--gray); }
+    .sermon-scripture { font-size: .82rem; color: var(--gold); font-weight: 600; margin-top: 4px; }
+
+    .sermon-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer; transition: background .2s, transform .15s;
+    }
+    .icon-btn:hover { transform: scale(1.08); }
+    .icon-btn--play { background: var(--gold); }
+    .icon-btn--play svg { fill: white; width: 16px; height: 16px; }
+    .icon-btn--download { background: var(--light); }
+    .icon-btn--download svg { fill: var(--navy); width: 16px; height: 16px; }
+
+    /* ── AUDIO PLAYER ── */
+    .player-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 14px 24px;
+      display: none;
+      align-items: center;
+      gap: 20px;
+      z-index: 800;
+    }
+    .player-bar.active { display: flex; }
+    .player-info { flex: 1; min-width: 0; }
+    .player-info strong { display: block; color: white; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-info span { font-size: .78rem; color: rgba(255,255,255,.5); }
+    .player-controls { display: flex; align-items: center; gap: 12px; }
+    .play-pause {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--gold); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .play-pause svg { fill: white; width: 18px; height: 18px; }
+    .player-progress { flex: 2; min-width: 120px; }
+    audio { width: 100%; accent-color: var(--gold); }
+    .player-close {
+      background: none; border: none; cursor: pointer;
+      color: rgba(255,255,255,.4); font-size: 1.2rem; padding: 4px;
+    }
+    .player-close:hover { color: white; }
+
+    /* ── YOUTUBE SECTION ── */
+    .yt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .yt-card {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .yt-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.12); }
+    .yt-thumb {
+      aspect-ratio: 16/9;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .yt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .yt-play-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,.3);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .2s;
+    }
+    .yt-card:hover .yt-play-overlay { opacity: 1; }
+    .yt-play-overlay svg { width: 56px; height: 56px; fill: white; opacity: .9; }
+    .yt-info { padding: 18px 20px; }
+    .yt-info h3 { font-family: 'Inter', sans-serif; font-size: .97rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; line-height: 1.4; }
+    .yt-info span { font-size: .8rem; color: var(--gray); }
+
+    /* ── FILTER TABS ── */
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+    .filter-tab {
+      padding: 7px 18px; border-radius: 100px; font-size: .83rem;
+      font-weight: 500; border: 2px solid var(--light); background: var(--white);
+      cursor: pointer; transition: all .2s; font-family: 'Inter', sans-serif;
+      color: var(--gray);
+    }
+    .filter-tab.active, .filter-tab:hover { background: var(--navy); color: white; border-color: var(--navy); }
+
+    @media (max-width: 640px) {
+      .sermon-card { grid-template-columns: 1fr; }
+      .player-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/index.html">Home</a>
+      <span>›</span>
+      <span>Sermons</span>
+    </div>
+    <h1>Sermons &amp; Messages</h1>
+    <p>Preaching the whole counsel of God — listen online, download, or watch on YouTube.</p>
+  </div>
+</section>
+
+<!-- ── AUDIO SERMONS ── -->
+<section class="section" id="audio">
+  <div class="container">
+    <p class="section-label">Audio</p>
+    <h2 class="section-title">Sermon Audio</h2>
+    <div class="divider"></div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active">All</button>
+      <button class="filter-tab">Sunday Morning</button>
+      <button class="filter-tab">Sunday Evening</button>
+      <button class="filter-tab">Wednesday</button>
+      <button class="filter-tab">Special Services</button>
+    </div>
+
+    <!-- ══ SERMON LIST
+         To add a sermon: copy one .sermon-card block, update the title, date,
+         scripture, and set data-src to the MP3 file path or URL.
+    ══ -->
+    <div class="sermon-grid" id="sermonList">
+
+      <div class="sermon-card" data-title="Sermon Title" data-src="/audio/sermon-placeholder.mp3">
+        <div>
+          <div class="sermon-meta">
+            <span class="sermon-date">June 15, 2026</span>
+            <span class="sermon-series">Sunday Morning</span>
+          </div>
+          <h3>Sermon Title Goes Here</h3>
+          <p>Pastor's Name</p>
+          <div class="sermon-scripture">John 3:16</div>
+        </div>
+        <div class="sermon-actions">
+          <button class="icon-btn icon-btn--play" title="Play">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <a class="icon-btn icon-btn--download" href="/audio/sermon-placeholder.mp3" download title="Download">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10" stroke="#1a2a4a" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="12" y1="15" x2="12" y2="3" stroke="#1a2a4a" stroke-width="2" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Placeholder card showing how to add more -->
+      <div style="border:2px dashed #e5e7eb; border-radius:var(--radius); padding:32px; text-align:center; color:#9ca3af;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="2" style="margin:0 auto 12px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <p style="font-size:.9rem;">Upload MP3 files to <code>/audio/</code> and add sermon cards above.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── YOUTUBE ── -->
+<section class="section section--light" id="youtube">
+  <div class="container">
+    <p class="section-label">Video</p>
+    <h2 class="section-title">Watch on YouTube</h2>
+    <div class="divider"></div>
+    <p class="section-sub" style="margin-bottom:40px;">
+      Our services are livestreamed and archived on our YouTube channel.
+    </p>
+
+    <div class="yt-grid">
+      <!-- YouTube card — replace VIDEO_ID with actual YouTube video IDs -->
+      <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank" class="yt-card">
+        <div class="yt-thumb" style="background:var(--navy2);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="rgba(255,255,255,.2)"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          <div class="yt-play-overlay">
+            <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </div>
+        </div>
+        <div class="yt-info">
+          <h3>Visit Our YouTube Channel for All Services &amp; Sermons</h3>
+          <span>Providence Baptist Church</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+        View Full YouTube Archive
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── AUDIO PLAYER BAR ── -->
+<div class="player-bar" id="playerBar">
+  <div class="player-info">
+    <strong id="playerTitle">—</strong>
+    <span>Providence Baptist Church</span>
+  </div>
+  <div class="player-progress">
+    <audio id="audioPlayer" controls></audio>
+  </div>
+  <button class="player-close" id="playerClose" title="Close">✕</button>
+</div>
+
+<script src="/js/components.js"></script>
+<script>
+  // Sermon play buttons
+  document.querySelectorAll('.icon-btn--play').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.sermon-card');
+      const src  = card.dataset.src;
+      const title = card.dataset.title;
+      const player = document.getElementById('audioPlayer');
+      const bar = document.getElementById('playerBar');
+      document.getElementById('playerTitle').textContent = title;
+      player.src = src;
+      player.play();
+      bar.classList.add('active');
+      // pad body so player doesn't cover content
+      document.body.style.paddingBottom = '90px';
+    });
+  });
+
+  document.getElementById('playerClose').addEventListener('click', () => {
+    document.getElementById('audioPlayer').pause();
+    document.getElementById('playerBar').classList.remove('active');
+    document.body.style.paddingBottom = '';
+  });
+
+  // Filter tabs (UI only — extend with real filtering when sermons are added)
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Providence Baptist Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ── INFO CARDS ── */
+    .info-card {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 22px; background: var(--white);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .info-card-icon {
+      width: 44px; height: 44px; background: var(--cream);
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .info-card-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+    .info-card strong { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 4px; }
+    .info-card span, .info-card a { font-size: .97rem; color: var(--text); }
+    .info-card a:hover { color: var(--gold); }
+
+    /* ── SERVICE TIMES ── */
+    .times-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .times-table tr { border-bottom: 1px solid var(--light); }
+    .times-table tr:last-child { border-bottom: none; }
+    .times-table td { padding: 10px 0; font-size: .92rem; }
+    .times-table td:first-child { color: var(--gray); }
+    .times-table td:last-child { font-weight: 600; color: var(--navy); text-align: right; }
+
+    /* ── MAP ── */
+    .map-wrap {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); aspect-ratio: 4/3;
+      border: 1px solid #e5e7eb; background: var(--light);
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* ── CONTACT FORM ── */
+    .contact-form { background: var(--white); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
+    .contact-form h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 6px; }
+    .contact-form p { font-size: .9rem; color: var(--gray); margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-group label { font-size: .8rem; font-weight: 600; color: var(--navy); letter-spacing: .04em; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 11px 14px; border: 1.5px solid #e5e7eb; border-radius: 8px;
+      font-size: .93rem; font-family: 'Inter', sans-serif;
+      color: var(--text); transition: border-color .2s, box-shadow .2s;
+      background: var(--white);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200,149,42,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; }
+
+    /* ── SOCIAL STRIP ── */
+    .social-strip {
+      background: var(--navy);
+      padding: 48px 0; text-align: center; color: white;
+    }
+    .social-strip h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .social-strip p { color: rgba(255,255,255,.6); margin-bottom: 28px; }
+    .social-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .social-big {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 24px; border-radius: 10px; font-weight: 600;
+      font-size: .9rem; transition: transform .15s, box-shadow .2s;
+    }
+    .social-big:hover { transform: translateY(-2px); }
+    .social-big svg { width: 20px; height: 20px; fill: white; }
+    .social-fb  { background: #1877f2; }
+    .social-yt  { background: #ff0000; }
+
+    @media (max-width: 860px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/index.html">Home</a><span>›</span><span>Contact</span>
+    </div>
+    <h1>Contact &amp; Location</h1>
+    <p>We'd love to have you visit. Come as you are — you are welcome here.</p>
+  </div>
+</section>
+
+<!-- ── CONTACT + MAP ── -->
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- LEFT: Info + times -->
+      <div>
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">We Meet Every Week</h2>
+        <div class="divider"></div>
+
+        <!-- CONTACT INFO — update here -->
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          </div>
+          <div>
+            <strong>Address</strong>
+            <span>12800 Castle Road, Louisville, KY 40272</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
+          </div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:8128441442">812-844-1442</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:providencebaptistchurchky@gmail.com">providencebaptistchurchky@gmail.com</a>
+          </div>
+        </div>
+
+        <!-- SERVICE TIMES — update here -->
+        <div class="info-card" style="flex-direction:column; gap:0;">
+          <div style="display:flex;gap:16px;align-items:center;margin-bottom:12px;">
+            <div class="info-card-icon">
+              <svg viewBox="0 0 24 24" fill="#c8952a"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="white" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="6" stroke="white" stroke-width="2"/><line x1="3" y1="10" x2="21" y2="10" stroke="white" stroke-width="2"/></svg>
+            </div>
+            <strong style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);">Service Times</strong>
+          </div>
+          <table class="times-table">
+            <tr><td>Sunday School</td><td>10:00 AM</td></tr>
+            <tr><td>Sunday Morning Worship</td><td>11:00 AM</td></tr>
+            <tr><td>Sunday Evening Worship</td><td>1:30 PM</td></tr>
+            <tr><td>Wednesday Prayer Service</td><td>6:00 PM</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT: Map -->
+      <div>
+        <div class="map-wrap">
+          <iframe
+            loading="lazy"
+            allowfullscreen
+            src="https://www.google.com/maps?q=12800+Castle+Road,+Louisville,+KY+40272&output=embed"
+            title="Providence Baptist Church location">
+          </iframe>
+        </div>
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=12800+Castle+Road,+Louisville,+KY+40272"
+          target="_blank"
+          class="btn btn-primary"
+          style="margin-top:16px;width:100%;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Get Directions
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT FORM ── -->
+<section class="section section--light">
+  <div class="container" style="max-width:680px;">
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <p>Have a question or want to learn more? We'll get back to you as soon as we can.</p>
+
+      <!--
+        This form uses mailto: by default.
+        For a real contact form without a mail client pop-up,
+        replace the action with a Formspree URL:
+        1. Sign up free at formspree.io
+        2. Create a form and copy your endpoint URL
+        3. Replace action="mailto:..." with action="https://formspree.io/f/YOUR_ID"
+        4. Add method="POST" and remove enctype
+      -->
+      <form action="mailto:providencebaptistchurchky@gmail.com" method="GET" enctype="text/plain">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" name="First Name" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" name="Last Name" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="Email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="Subject">
+            <option>General Question</option>
+            <option>I'd Like to Visit</option>
+            <option>Prayer Request</option>
+            <option>Sermon / Resource Request</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" placeholder="Your message here..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOCIAL ── -->
+<div class="social-strip">
+  <div class="container">
+    <h3>Stay Connected</h3>
+    <p>Follow us on social media for updates, sermon clips, and encouragement.</p>
+    <div class="social-btns">
+      <a href="https://www.facebook.com/PBCLouisvilleKentucky/" target="_blank" class="social-big social-fb">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank" class="social-big social-yt">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+        YouTube
+      </a>
+    </div>
+  </div>
+</div>
+
+<script src="/js/components.js"></script>
+</body>
+</html>

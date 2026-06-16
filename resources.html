@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources — Providence Baptist Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .resource-section { padding: 60px 0; border-bottom: 1px solid var(--light); }
+    .resource-section:last-of-type { border-bottom: none; }
+
+    .resource-header {
+      display: flex; align-items: flex-start;
+      gap: 20px; margin-bottom: 32px;
+    }
+    .resource-icon-lg {
+      width: 56px; height: 56px; background: var(--cream);
+      border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .resource-icon-lg svg { width: 26px; height: 26px; }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .resource-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 24px 22px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 8px;
+      border-top: 3px solid transparent;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .resource-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(0,0,0,.11); border-top-color: var(--gold); }
+    .resource-card h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: .97rem; color: var(--navy); }
+    .resource-card p { font-size: .87rem; color: var(--gray); line-height: 1.6; flex-grow: 1; }
+    .resource-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: .82rem; font-weight: 600; color: var(--gold); margin-top: 4px;
+    }
+    .resource-link:hover { color: var(--navy); }
+
+    /* List-style items */
+    .link-list { display: flex; flex-direction: column; gap: 10px; }
+    .link-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: var(--white); border-radius: 10px;
+      box-shadow: var(--shadow); transition: transform .15s;
+      border-left: 3px solid var(--gold);
+    }
+    .link-row:hover { transform: translateX(4px); }
+    .link-row span { font-size: .92rem; font-weight: 500; color: var(--navy); }
+    .link-row a {
+      font-size: .82rem; font-weight: 600; color: var(--gold);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .link-row a:hover { color: var(--navy); }
+  </style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/index.html">Home</a><span>›</span><span>Resources</span>
+    </div>
+    <h1>Resources</h1>
+    <p>Sermons, archives, literature, and materials to strengthen your faith and walk with Christ.</p>
+  </div>
+</section>
+
+<div style="padding-top:40px;">
+  <div class="container">
+
+    <!-- ── PASTOR MESSAGES ── -->
+    <div class="resource-section" id="pastor">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Preaching</p>
+          <h2 class="section-title">Messages from Our Pastor</h2>
+          <p style="color:var(--gray);font-size:.95rem;">Recent messages and series delivered by our pastor.</p>
+        </div>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <h3>Latest Sermon Series</h3>
+          <p>Access the most recent messages preached at Providence Baptist Church.</p>
+          <a class="resource-link" href="https://www.providencebaptistchurchky.org/?subpages/Messages%20from%20our%20Pastor.shtml" target="_blank">View Messages →</a>
+        </div>
+        <div class="resource-card">
+          <h3>Audio Sermons</h3>
+          <p>Listen to or download individual sermon audio files from our archive.</p>
+          <a class="resource-link" href="/sermons.html">Go to Sermons →</a>
+        </div>
+        <div class="resource-card">
+          <h3>YouTube Channel</h3>
+          <p>Watch video recordings of services and messages on our YouTube channel.</p>
+          <a class="resource-link" href="https://www.youtube.com/channel/UC3hNvTWRM0XzzKtvUuYyQOA" target="_blank">Watch on YouTube →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SERMON ARCHIVES ── -->
+    <div class="resource-section" id="archive">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Archive</p>
+          <h2 class="section-title">Baptist Sermon Archive</h2>
+          <p style="color:var(--gray);font-size:.95rem;">Historic and contemporary Baptist preaching for your study.</p>
+        </div>
+      </div>
+      <div class="link-list">
+        <div class="link-row">
+          <span>Baptist Sermon Archive</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/Baptist%20Sermon%20Archive.shtml" target="_blank">Browse →</a>
+        </div>
+        <div class="link-row">
+          <span>Sovereign Grace Baptist Archive</span>
+          <a href="https://pluto.matrix49.com/16046/subpages/Sovereign-Grace-Archive.shtml" target="_blank">Browse →</a>
+        </div>
+        <div class="link-row">
+          <span>Sermon Podcasts</span>
+          <a href="http://providencebaptistchurchky.org/?subpages/Audio-Sermons.shtml" target="_blank">Listen →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BIBLE CONFERENCE ── -->
+    <div class="resource-section" id="conference">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Conferences</p>
+          <h2 class="section-title">Bible Conference Archives</h2>
+          <p style="color:var(--gray);font-size:.95rem;">Recordings and materials from past Bible conferences.</p>
+        </div>
+      </div>
+      <div class="link-list">
+        <div class="link-row">
+          <span>Bible Conference Archives</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/Bible-Conference-Archives.shtml" target="_blank">View →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LITERATURE ── -->
+    <div class="resource-section" id="literature">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Reading</p>
+          <h2 class="section-title">Christ-Centered Literature</h2>
+          <p style="color:var(--gray);font-size:.95rem;">Recommended books and readings for spiritual growth and sound doctrine.</p>
+        </div>
+      </div>
+      <div class="link-list">
+        <div class="link-row">
+          <span>Christ-Centered Readings</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/Christ-centered-Readings.shtml" target="_blank">Browse →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHILDREN ── -->
+    <div class="resource-section" id="children">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Children</p>
+          <h2 class="section-title">Little Soldiers for Christ</h2>
+          <p style="color:var(--gray);font-size:.95rem;">Resources to help children grow in faith and knowledge of God's Word.</p>
+        </div>
+      </div>
+      <div class="link-list">
+        <div class="link-row">
+          <span>Little Soldiers for Christ Materials</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/Little-Soldiers-For-Christ.shtml" target="_blank">View →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MARRIAGE ── -->
+    <div class="resource-section" id="marriage">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Family</p>
+          <h2 class="section-title">Marriage Resources</h2>
+          <p style="color:var(--gray);font-size:.95rem;">Biblical guidance and literature for couples and families.</p>
+        </div>
+      </div>
+      <div class="link-list">
+        <div class="link-row">
+          <span>Marriage Resources</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/Marriage-Resources.shtml" target="_blank">View →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CHURCHES ── -->
+    <div class="resource-section" id="churches">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Fellowship</p>
+          <h2 class="section-title">Churches of Like-Faith</h2>
+          <p style="color:var(--gray);font-size:.95rem;">A directory of sister congregations holding the same Biblical faith.</p>
+        </div>
+      </div>
+      <div class="link-list">
+        <div class="link-row">
+          <span>Churches of Like-Faith Directory</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/Churches-of-Like-Faith.shtml" target="_blank">Find a Church →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MISSIONS ── -->
+    <div class="resource-section" id="cuba">
+      <div class="resource-header">
+        <div class="resource-icon-lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c8952a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div>
+          <p class="section-label">Missions</p>
+          <h2 class="section-title">International Materials</h2>
+          <p style="color:var(--gray);font-size:.95rem;">Resources for our international ministry outreach.</p>
+        </div>
+      </div>
+      <div class="link-list">
+        <div class="link-row">
+          <span>Cuba Baptist / Spanish Material</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/Cuban%20Baptist_Spanish%20Material.shtml" target="_blank">View →</a>
+        </div>
+        <div class="link-row" id="european">
+          <span>European Baptist</span>
+          <a href="https://www.providencebaptistchurchky.org/?subpages/European%20Baptist%20.shtml" target="_blank">View →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="/js/components.js"></script>
+</body>
+</html>

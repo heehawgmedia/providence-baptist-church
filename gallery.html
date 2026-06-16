@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Providence Baptist Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    /* ── FILTER TABS ── */
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+    .filter-tab {
+      padding: 7px 18px; border-radius: 100px; font-size: .83rem; font-weight: 500;
+      border: 2px solid var(--light); background: var(--white); cursor: pointer;
+      transition: all .2s; font-family: 'Inter', sans-serif; color: var(--gray);
+    }
+    .filter-tab.active, .filter-tab:hover { background: var(--navy); color: white; border-color: var(--navy); }
+
+    /* ── MASONRY GRID ── */
+    .photo-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--light);
+    }
+    .photo-item img {
+      width: 100%; display: block;
+      transition: transform .35s;
+    }
+    .photo-item:hover img { transform: scale(1.04); }
+    .photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,42,74,.75) 0%, transparent 50%);
+      opacity: 0; transition: opacity .25s;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .photo-item:hover .photo-overlay { opacity: 1; }
+    .photo-overlay span { color: white; font-size: .85rem; font-weight: 500; }
+
+    /* ── PLACEHOLDER TILES ── */
+    .photo-placeholder {
+      aspect-ratio: 4/3;
+      background: var(--light);
+      border: 2px dashed #d1d5db;
+      border-radius: var(--radius);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px; color: #9ca3af; margin-bottom: 16px;
+      break-inside: avoid;
+    }
+    .photo-placeholder svg { width: 28px; height: 28px; }
+    .photo-placeholder span { font-size: .78rem; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.92); z-index: 2000;
+      align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none; color: white;
+      font-size: 2rem; cursor: pointer; line-height: 1;
+    }
+    .lightbox-caption {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,.7); font-size: .88rem; text-align: center;
+    }
+
+    @media (max-width: 768px) { .photo-grid { columns: 2; } }
+    @media (max-width: 480px) { .photo-grid { columns: 1; } }
+  </style>
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/index.html">Home</a><span>›</span><span>Gallery</span>
+    </div>
+    <h1>Photo Gallery</h1>
+    <p>Moments from our services, events, and church family life.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All Photos</button>
+      <button class="filter-tab" data-filter="services">Services</button>
+      <button class="filter-tab" data-filter="events">Events</button>
+      <button class="filter-tab" data-filter="missions">Missions</button>
+      <button class="filter-tab" data-filter="fellowship">Fellowship</button>
+    </div>
+
+    <!--
+      HOW TO ADD PHOTOS:
+      1. Put your image files in the /images/gallery/ folder
+      2. Copy a .photo-item block and set src="/images/gallery/your-photo.jpg"
+      3. Set data-category to: services | events | missions | fellowship
+      4. Set data-caption to a short description
+    -->
+    <div class="photo-grid" id="photoGrid">
+
+      <!-- Placeholder tiles — replace with real photos -->
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Add photos to /images/gallery/</span>
+      </div>
+      <div class="photo-placeholder" style="aspect-ratio:3/4;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Portrait photo</span>
+      </div>
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Landscape photo</span>
+      </div>
+      <div class="photo-placeholder" style="aspect-ratio:1/1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Square photo</span>
+      </div>
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Landscape photo</span>
+      </div>
+      <div class="photo-placeholder" style="aspect-ratio:3/4;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Portrait photo</span>
+      </div>
+
+    </div>
+
+    <!-- Example of a real photo card (hidden until you add photos) -->
+    <template id="photoTemplate">
+      <div class="photo-item" data-category="services" data-caption="Sunday Morning Service">
+        <img src="/images/gallery/photo.jpg" alt="Sunday Morning Service" loading="lazy" />
+        <div class="photo-overlay"><span>Sunday Morning Service</span></div>
+      </div>
+    </template>
+
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" src="" alt="" />
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script src="/js/components.js"></script>
+<script>
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.photo-item').forEach(item => {
+        item.style.display = (filter === 'all' || item.dataset.category === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  document.querySelectorAll('.photo-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.getElementById('lightboxImg').src = item.querySelector('img').src;
+      document.getElementById('lightboxCaption').textContent = item.dataset.caption || '';
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
+</body>
+</html>
